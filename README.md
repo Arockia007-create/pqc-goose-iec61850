@@ -59,8 +59,7 @@ sudo ./scripts/run_all.sh            # all experiments, about 10 minutes -> resu
 
 # 4. dashboard
 cd frontend && npm install
-cp ../results/results.json public/
-npm run build
+npm run build                        # also copies results/results.json into the build
 cd .. && sudo python3 scripts/live_server.py
 ```
 
@@ -104,8 +103,7 @@ sudo ATTACK_EVERY=100 FRAME_LOG=/tmp/f.csv ./bin/goose_e2e veth0 veth1 1 0 5000 
 
 ```bash
 cd frontend && npm install
-cp ../results/results.json public/
-npm run build                         # -> frontend/dist (static; open with any web server)
+npm run build                         # copies ../results/results.json into the build automatically                         # -> frontend/dist (static; open with any web server)
 cd .. && sudo python3 scripts/live_server.py   # serves dist + live API on http://localhost:8061/
 ```
 

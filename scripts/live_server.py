@@ -9,6 +9,7 @@ import argparse, csv, http.server, json, os, subprocess, tempfile, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "frontend", "dist")
+RESULTS = os.path.join(ROOT, "results", "results.json")  # always served from here, so the dashboard shows the latest run
 LOCK = threading.Lock()
 
 
@@ -47,6 +48,16 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/results.json", "/./results.json"):
+            if not os.path.isfile(RESULTS):
+                return self._json(404, {"error": "results/results.json missing: run sudo ./scripts/run_all.sh"})
+            b = open(RESULTS, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            return self.wfile.write(b)
         if self.path.startswith("/api/status"):
             ifs = sorted(os.listdir("/sys/class/net"))
             return self._json(200, {"ok": "veth0" in ifs and "veth1" in ifs, "interfaces": ifs})

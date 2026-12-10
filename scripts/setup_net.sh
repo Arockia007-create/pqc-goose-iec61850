@@ -6,7 +6,12 @@
 set -e
 ip link show veth0 >/dev/null 2>&1 || ip link add veth0 type veth peer name veth1
 ip link set veth0 up; ip link set veth1 up
-ip netns list | grep -q pqcsub || ip netns add pqcsub
+# a namespace file can survive a restart without its mount (e.g. after "wsl --shutdown"): recreate it then
+if ! ip netns exec pqcsub true 2>/dev/null; then
+  ip netns delete pqcsub 2>/dev/null || rm -f /var/run/netns/pqcsub
+  ip link delete veth2 2>/dev/null || true
+  ip netns add pqcsub
+fi
 if ! ip link show veth2 >/dev/null 2>&1; then
   ip link add veth2 type veth peer name veth3
   ip link set veth3 netns pqcsub

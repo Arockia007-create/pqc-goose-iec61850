@@ -4,6 +4,7 @@
 #include <openssl/core_names.h>
 #include <openssl/crypto.h>
 #include <openssl/evp.h>
+#include <openssl/hmac.h>
 #include <openssl/kdf.h>
 #include <openssl/params.h>
 #include <openssl/rand.h>
@@ -22,18 +23,33 @@ void sha256(const uint8_t* m, size_t len, uint8_t out[32])
     if (!EVP_Digest(m, len, out, &l, EVP_sha256(), NULL)) DIE("sha256 failed");
 }
 
+/* HKDF-SHA256 (RFC 5869) built directly on HMAC, so it behaves the same on every OpenSSL 3.x.
+ * (OpenSSL 3.5, e.g. Ubuntu 26.04, rejects an empty salt through the EVP_PKEY HKDF interface; RFC 5869
+ * defines an absent salt as HashLen zero bytes, which is what we use here.) */
 int hkdf_sha256(const uint8_t* ikm, size_t ikmlen, const uint8_t* salt, size_t saltlen,
                 const char* info, uint8_t* out, size_t outlen)
 {
-    EVP_PKEY_CTX* pctx = EVP_PKEY_CTX_new_id(EVP_PKEY_HKDF, NULL);
-    int ok = pctx && EVP_PKEY_derive_init(pctx) > 0 &&
-             EVP_PKEY_CTX_set_hkdf_md(pctx, EVP_sha256()) > 0 &&
-             EVP_PKEY_CTX_set1_hkdf_salt(pctx, salt, (int) saltlen) > 0 &&
-             EVP_PKEY_CTX_set1_hkdf_key(pctx, ikm, (int) ikmlen) > 0 &&
-             EVP_PKEY_CTX_add1_hkdf_info(pctx, (const unsigned char*) info, (int) strlen(info)) > 0 &&
-             EVP_PKEY_derive(pctx, out, &outlen) > 0;
-    EVP_PKEY_CTX_free(pctx);
-    return ok;
+    static const uint8_t zeros[32] = {0};
+    uint8_t prk[32], t[32 + 255 + 1];
+    unsigned int l = 32;
+    size_t infolen = strlen(info), done = 0, tlen = 0;
+    if (!salt || saltlen == 0) { salt = zeros; saltlen = sizeof zeros; }
+    if (outlen > 255 * 32 || infolen > 255) return 0;
+    if (!HMAC(EVP_sha256(), salt, (int) saltlen, ikm, ikmlen, prk, &l)) return 0; /* extract */
+    for (uint8_t i = 1; done < outlen; i++) {                                          /* expand */
+        uint8_t blk[32];
+        memcpy(t + tlen, info, infolen);
+        t[tlen + infolen] = i;
+        l = 32;
+        if (!HMAC(EVP_sha256(), prk, 32, t, tlen + infolen + 1, blk, &l)) return 0;
+        size_t n = outlen - done < 32 ? outlen - done : 32;
+        memcpy(out + done, blk, n);
+        done += n;
+        memcpy(t, blk, 32);
+        tlen = 32;
+    }
+    OPENSSL_cleanse(prk, sizeof prk);
+    return 1;
 }
 
 void crypto_init(void)

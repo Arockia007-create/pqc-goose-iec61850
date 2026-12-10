@@ -1,0 +1,24 @@
+flowchart TB
+  subgraph P["Publisher thread (CPU 1)"]
+    direction LR
+    A["value change<br/>t0 = now_ns()"] --> B["GoosePublisher_encode<br/>BER APDU, stNum, sqNum"]
+    B --> C["append trailer<br/>alg, keyId, tagLen, secSeq"]
+    C --> D["tag over frame minus 802.1Q<br/>HMAC-SHA256-128 / AES-128-GMAC"]
+    D --> E["Reserved1 = trailer length<br/>send on AF_PACKET (veth0)"]
+  end
+  K[["Linux kernel + veth link"]]
+  subgraph S["Subscriber thread (CPU 2)"]
+    direction LR
+    F["recv on AF_PACKET (veth1)"] --> G{"trailer<br/>well formed?"}
+    G -- yes --> H{"alg + keyId<br/>match?"}
+    H -- yes --> I{"tag valid?<br/>CRYPTO_memcmp"}
+    I -- yes --> J{"secSeq ><br/>last accepted?"}
+    J -- yes --> L["strip trailer,<br/>GooseReceiver parse"]
+    L --> M["listener callback<br/>t1 = now_ns()"]
+    G -- no --> R1["reject MALFORMED (-1)"]
+    H -- no --> R2["reject WRONG_KEY (-4)"]
+    I -- no --> R3["reject BAD_TAG (-2)"]
+    J -- no --> R4["reject REPLAY (-3)"]
+  end
+  OUT[("per-frame CSV: publisher / network / subscriber µs")]
+  P --> K --> S --> OUT

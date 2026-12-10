@@ -14,7 +14,7 @@
 #define DATASET_REF "SIMPLEIOGenericIO/LLN0$dsTrip"
 
 enum { DS_TRIP, DS_MEDIUM, DS_LARGE, DS_COUNT };
-static const char* ds_names[DS_COUNT] = {"trip (3 values)", "medium (24 values)", "large (120 values)"};
+__attribute__((unused)) static const char* ds_names[DS_COUNT] = {"trip (3 values)", "medium (24 values)", "large (120 values)"};
 
 /* trip:   PTRC.Tr.general (BOOLEAN) + quality (BITSTRING 13) + t (UtcTime)  -- a type 1A trip message
  * medium: 8 x (BOOLEAN, quality, UtcTime) -- typical breaker/protection status data set

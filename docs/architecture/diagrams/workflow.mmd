@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph BUILD["1. Build"]
+    direction LR
+    S0["scripts/build_deps.sh<br/>clone pinned liboqs + libiec61850"] --> S0b["apply patches/<br/>install to ./deps"] --> S1["make → bin/*"]
+  end
+  subgraph VERIFY["2. Verify"]
+    direction LR
+    T1["bin/unit_tests<br/>19 known-answer tests"] --> T2["bin/security_tests<br/>80 attack cases"]
+  end
+  subgraph MEASURE["3. Measure (sudo)"]
+    direction LR
+    N["setup_net.sh<br/>veth + netns"] --> R["run_all.sh<br/>3 trials"] --> X["bench_crypto · handshake_net<br/>bench_mac · goose_e2e (8 variants)"]
+  end
+  subgraph ANALYSE["4. Analyse"]
+    direction LR
+    AG["capture_env.py<br/>aggregate.py"] --> J["results.json<br/>results/csv · RESULTS.md"]
+  end
+  subgraph PRESENT["5. Present"]
+    direction LR
+    D["dashboard<br/>recorded + live"] --- REP["report, charts,<br/>docs"]
+  end
+  BUILD --> VERIFY --> MEASURE --> ANALYSE --> PRESENT

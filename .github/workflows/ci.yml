@@ -1,0 +1,31 @@
+name: build-and-test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake ninja-build libssl-dev iproute2
+      - name: Cache liboqs and libiec61850
+        uses: actions/cache@v4
+        with:
+          path: deps
+          key: deps-${{ runner.os }}-${{ hashFiles('scripts/build_deps.sh', 'patches/**') }}
+      - name: Build dependencies (pinned commits) and benchmarks
+        run: |
+          if [ -f deps/lib/liboqs.a ] && [ -f deps/lib/libiec61850.a ]; then make; else ./scripts/build_deps.sh; fi
+      - name: Unit tests (RFC 5869 / RFC 4231 / GCM vectors, round trips)
+        run: ./bin/unit_tests
+      - name: Security tests (80 control- and data-plane attacks, raw socket on lo)
+        run: sudo ./bin/security_tests
+      - name: Short end-to-end smoke test over a veth pair
+        run: |
+          sudo ip link add veth0 type veth peer name veth1
+          sudo ip link set veth0 up && sudo ip link set veth1 up
+          sudo env ATTACK_EVERY=100 ./bin/goose_e2e veth0 veth1 1 0 500 1000

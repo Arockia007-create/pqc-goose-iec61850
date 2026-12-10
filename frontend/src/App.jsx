@@ -289,7 +289,7 @@ export default function App() {
           </div>
           <div className="grid g2">
             <Panel title="Tag generation and verification per frame (log scale)" desc="Real libiec61850 frames. Signature modes shown for contrast: they are what the data plane avoids.">
-              <GroupedBars log height={260} data={frameRows.filter((r) => r.mode !== "none").map((r) => ({ group: r.mode.replace("-per-frame", "*"), tag: r.tag.median_us, verify: r.verify.median_us }))}
+              <GroupedBars log height={260} data={frameRows.filter((r) => r.mode !== "none").map((r) => ({ group: shortMode(r.mode).replace(" sig.", "*"), tag: r.tag.median_us, verify: r.verify.median_us }))}
                 series={[{ key: "tag", name: "generate / sign", color: C.pqc }, { key: "verify", name: "verify", color: C.sym }]} />
               <div className="small muted">* per-frame digital signature</div>
             </Panel>
@@ -326,8 +326,8 @@ export default function App() {
               <Bars layout="vertical" height={170} unit="frames" data={Object.entries(R.deadline_miss_attribution.misses_by_dominant_component).map(([k, v]) => ({ name: k === "network" ? "network (kernel delivery / wake-up)" : k === "publisher" ? "publisher stalled" : "subscriber stalled", value: v, color: k === "network" ? C.warn : C.bad }))} />
               <div className="small muted">In every miss the crypto work was at most about 0.1 ms (under 1 µs for HMAC/GMAC); the rest is time the thread or packet waited for the OS or hypervisor. Unprotected frames miss the same way.</div>
             </Panel>
-            <Panel title="Tail latency vs scheduling (HMAC / GMAC, trip)" desc="P99 and worst frame, µs. rt = SCHED_FIFO 80 for publisher and subscriber; load = 3 busy processes on the other cores.">
-              <GroupedBars height={220} data={["m1_d0", "m1_d0_rt", "m1_d0_load", "m1_d0_loadrt", "m2_d0", "m2_d0_rt", "m2_d0_load", "m2_d0_loadrt"].filter((k) => R.e2e[k]).map((k) => ({ group: k.replace("m1_d0", "HMAC").replace("m2_d0", "GMAC").replace("_", " "), p99: R.e2e[k].pooled.total.p99, max: R.e2e[k].pooled.total.max }))}
+            <Panel title="Tail latency vs scheduling (HMAC / GMAC, trip)" desc="P99 and worst frame, µs. H = HMAC, G = GMAC; rt = SCHED_FIFO 80 for publisher and subscriber; load = 3 busy processes on the other cores.">
+              <GroupedBars height={220} data={["m1_d0", "m1_d0_rt", "m1_d0_load", "m1_d0_loadrt", "m2_d0", "m2_d0_rt", "m2_d0_load", "m2_d0_loadrt"].filter((k) => R.e2e[k]).map((k) => ({ group: k.replace("m1_d0", "H").replace("m2_d0", "G").replace("_loadrt", " load+rt").replace("_load", " load").replace("_rt", " rt").replace(/^([HG])$/, "$1 base"), p99: R.e2e[k].pooled.total.p99, max: R.e2e[k].pooled.total.max }))}
                 series={[{ key: "p99", name: "p99", color: C.pqc }, { key: "max", name: "max", color: C.warn }]} refY={DEADLINE} refLabel="3 ms" log />
             </Panel>
             <Panel className="span2" title="All recorded end-to-end runs" desc="Pooled across trials. Max is the single worst frame observed. Misses count frames above 3 ms; lost frames count as not compliant.">

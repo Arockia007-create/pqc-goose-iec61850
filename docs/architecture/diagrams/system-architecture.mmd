@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph CP["Control plane: once per session (liboqs + OpenSSL 3)"]
+    direction LR
+    ID["Pre-provisioned identities<br/>ML-DSA-65 / ECDSA P-256 / Ed25519"] --> HS["SIGMA-style handshake<br/>3 messages + key confirmation<br/>ML-KEM-768 / ECDH P-256 / X25519"]
+    HS --> KDF["HKDF-SHA256<br/>frame MAC key + GMAC salt"]
+  end
+  subgraph DP["Data plane: every GOOSE frame, inside the 3 ms budget"]
+    direction LR
+    PUB["Publisher IED<br/>libiec61850 encode"] --> PROT["goose_protect<br/>trailer + HMAC / GMAC tag"]
+    PROT -- "raw Ethernet<br/>EtherType 0x88B8" --> LINK{{"veth0 ⇄ veth1<br/>virtual Ethernet"}}
+    LINK --> VER["goose_unprotect<br/>tag, key id, replay"]
+    VER --> SUB["Subscriber IED<br/>libiec61850 parse + callback"]
+  end
+  subgraph EV["Evaluation and presentation"]
+    direction LR
+    CSV["results/raw<br/>CSV + SUMMARY JSON"] --> AGG["aggregate.py"] --> JSON["results.json"] --> DASH["React + Recharts dashboard<br/>(live_server.py)"]
+  end
+  CP -- "session key to publisher and subscriber" --> DP
+  DP -- "per-frame timestamps, verdicts" --> EV

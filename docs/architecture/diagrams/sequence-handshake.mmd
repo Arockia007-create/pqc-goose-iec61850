@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant A as Publisher (initiator A)
+  participant B as Subscriber (responder B)
+  Note over A,B: Long-term signature keys pre-provisioned (ML-DSA-65, ECDSA P-256 or Ed25519), as with IEC 62351-9 certificates
+  A->>A: ephemeral keygen (ML-KEM-768, ECDH P-256, X25519 or hybrid)
+  A->>B: m1 = epk_A ‖ nonce_A
+  B->>B: encapsulate (or ECDH) -> ss
+  B->>B: sig_B = Sign(sk_B, H(m1 ‖ m2 ‖ "B"))
+  B->>A: m2 = ct_B ‖ nonce_B, sig_B
+  A->>A: verify sig_B, decapsulate -> ss
+  A->>A: K = HKDF-SHA256(ss, salt = H(m1 ‖ m2), info = "IEC61850 GOOSE group key")
+  A->>B: m3 = sig_A = Sign(sk_A, H(m1 ‖ m2 ‖ "A")) ‖ fin_A = HMAC(K, "finished" ‖ H(m1 ‖ m2))
+  B->>B: verify sig_A and fin_A (key confirmation)
+  Note over A,B: Session established. Frame key = HKDF(K). Data plane uses only symmetric crypto.
+  loop every GOOSE frame
+    A->>B: frame ‖ trailer(alg, keyId, tagLen, secSeq) ‖ tag (HMAC-SHA256-128, or AES-128-GMAC with IV = salt ‖ secSeq)
+    B->>B: verify tag, then require secSeq > last accepted
+  end

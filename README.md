@@ -34,22 +34,56 @@ results/              raw/ (every run), csv/ (per experiment), results.json, RES
 docs/REPORT.md        research write-up
 ```
 
-## Build (Ubuntu 22.04/24.04, root needed only for running)
+## Quick start on Windows 11 with WSL2 (Ubuntu)
+
+Run everything **inside the Ubuntu (WSL2) terminal**, and keep the project in your Linux home folder (`~/`).
+Don't use `/mnt/c/...`: building there is much slower, and file permissions behave differently.
 
 ```bash
-sudo apt-get install -y build-essential cmake ninja-build git libssl-dev iproute2 python3 nodejs npm
-mkdir -p third_party && cd third_party
-git clone https://github.com/open-quantum-safe/liboqs.git
-git clone https://github.com/mz-automation/libiec61850.git
-(cd liboqs && cmake -GNinja -B build -DCMAKE_BUILD_TYPE=Release -DOQS_BUILD_ONLY_LIB=ON \
-   -DOQS_MINIMAL_BUILD="KEM_ml_kem_768;SIG_ml_dsa_65" -DCMAKE_INSTALL_PREFIX=$PWD/../../deps && ninja -C build install)
-(cd libiec61850 && git apply ../../patches/libiec61850-goose-encode.patch && \
-   cmake -GNinja -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF \
-   -DCMAKE_INSTALL_PREFIX=$PWD/../../deps && ninja -C build install)
-cd .. && make
+# 1. tools (once). Node 22 comes from nvm because Ubuntu's own nodejs is too old for Vite.
+sudo apt-get update
+sudo apt-get install -y build-essential cmake ninja-build git libssl-dev iproute2 python3
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+source ~/.bashrc && nvm install 22
+
+# 2. get the code and build (no sudo needed; builds liboqs + libiec61850 at the pinned commits)
+cd ~
+git clone https://github.com/Arockia007-create/pqc-goose-iec61850.git
+cd pqc-goose-iec61850
+./scripts/build_deps.sh
+
+# 3. virtual Ethernet links + experiments (raw sockets and veth need sudo)
+sudo ./scripts/setup_net.sh
+sudo ./bin/security_tests            # 80 security tests, prints PASS/FAIL
+sudo ./scripts/run_all.sh            # all experiments, about 10 minutes -> results/
+
+# 4. dashboard
+cd frontend && npm install
+cp ../results/results.json public/
+npm run build
+cd .. && sudo python3 scripts/live_server.py
 ```
 
-Versions used for the published results are pinned in `results/raw/environment.json` (liboqs e4d6d6c, libiec61850 6e265c5, OpenSSL 3.0.13).
+Then open **http://localhost:8061/** in your normal Windows browser (Edge or Chrome). WSL2 forwards `localhost` from
+Windows to Linux automatically. The **Run live measurement** button works while `live_server.py` is running.
+Press Ctrl+C in the terminal to stop it.
+
+WSL2 notes:
+- veth pairs are created again after every WSL restart (`wsl --shutdown` or a reboot), so run `sudo ./scripts/setup_net.sh` again then.
+- If `localhost:8061` doesn't open from Windows, run `wsl hostname -I` in PowerShell and use that IP instead.
+  You may also need to start the server with `--host 0.0.0.0`. See `scripts/live_server.py --help`.
+- WSL2 is itself a VM, so expect tail-latency outliers like the ones documented in `docs/REPORT.md`.
+  Your numbers will differ from the published ones, which came from a 4-vCPU Xeon cloud VM.
+- `results/` already holds the published measurements. `run_all.sh` overwrites `results/raw` with your own.
+
+## Build on other Linux systems (Ubuntu 22.04/24.04)
+
+```bash
+sudo apt-get install -y build-essential cmake ninja-build git libssl-dev iproute2 python3
+./scripts/build_deps.sh      # fetches liboqs e4d6d6c and libiec61850 6e265c5, applies patches/, installs to ./deps, runs make
+```
+
+Versions used for the published results are recorded in `results/raw/environment.json` (liboqs e4d6d6c, libiec61850 6e265c5, OpenSSL 3.0.13).
 
 ## Run
 
@@ -72,7 +106,7 @@ sudo ATTACK_EVERY=100 FRAME_LOG=/tmp/f.csv ./bin/goose_e2e veth0 veth1 1 0 5000 
 cd frontend && npm install
 cp ../results/results.json public/
 npm run build                         # -> frontend/dist (static; open with any web server)
-sudo python3 ../scripts/live_server.py   # serves dist + live API on http://127.0.0.1:8061/
+cd .. && sudo python3 scripts/live_server.py   # serves dist + live API on http://localhost:8061/
 ```
 
 Without the live backend the dashboard shows the recorded benchmark (badges say *MEASURED · BENCHMARK* or *RECORDED RUN*).

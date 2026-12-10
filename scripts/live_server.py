@@ -65,6 +65,9 @@ class H(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8061)
+    ap.add_argument("--host", default="127.0.0.1", help="address to listen on (0.0.0.0 to reach it from Windows via the WSL IP)")
     a = ap.parse_args()
-    print(f"dashboard + live backend on http://127.0.0.1:{a.port}/")
-    http.server.ThreadingHTTPServer(("127.0.0.1", a.port), H).serve_forever()
+    if not os.path.isdir(DIST):
+        raise SystemExit("frontend/dist not found: run 'npm install && npm run build' in frontend/ first")
+    print(f"dashboard + live backend on http://localhost:{a.port}/  (Ctrl+C to stop)")
+    http.server.ThreadingHTTPServer((a.host, a.port), H).serve_forever()

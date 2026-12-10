@@ -1,0 +1,65 @@
+diff --git a/src/goose/goose_publisher.c b/src/goose/goose_publisher.c
+index 533aa2e..8483015 100644
+--- a/src/goose/goose_publisher.c
++++ b/src/goose/goose_publisher.c
+@@ -532,6 +532,38 @@ GoosePublisher_publish(GoosePublisher self, LinkedList dataSet)
+     return 0;
+ }
+ 
++int
++GoosePublisher_encode(GoosePublisher self, LinkedList dataSet, uint8_t* frameBuf, int bufSize)
++{
++    uint8_t* buffer = self->buffer + self->payloadStart;
++    size_t maxPayloadSize = GOOSE_MAX_MESSAGE_SIZE - self->payloadStart;
++
++    self->payloadLength = createGoosePayload(self, dataSet, buffer, maxPayloadSize);
++
++    if (self->payloadLength == -1)
++        return -1;
++
++    self->sqNum++;
++
++    if (self->sqNum == 0)
++        self->sqNum = 1;
++
++    int lengthIndex = self->lengthField;
++    size_t gooseLength = self->payloadLength + 8;
++
++    self->buffer[lengthIndex] = gooseLength / 256;
++    self->buffer[lengthIndex + 1] = gooseLength & 0xff;
++
++    int frameLen = self->payloadStart + self->payloadLength;
++
++    if (frameLen > bufSize)
++        return -1;
++
++    memcpy(frameBuf, self->buffer, frameLen);
++
++    return frameLen;
++}
++
+ int
+ GoosePublisher_publishAndDump(GoosePublisher self, LinkedList dataSet, char *msgBuf, int32_t *msgLen, int32_t bufSize)
+ {
+diff --git a/src/goose/goose_publisher.h b/src/goose/goose_publisher.h
+index 1c406cd..4b08957 100644
+--- a/src/goose/goose_publisher.h
++++ b/src/goose/goose_publisher.h
+@@ -120,6 +120,17 @@ GoosePublisher_publishAndDump(GoosePublisher self, LinkedList dataSet, char* msg
+  * \param self GoosePublisher instance
+  * \param goID the GoId string
+  */
++/**
++ * \brief Encode the next GOOSE frame (full Ethernet frame) into frameBuf without sending it.
++ *
++ * Added for the PQC/GOOSE benchmark so the caller can append an IEC 62351-6 style
++ * authentication trailer before transmission. Increments sqNum like publish().
++ *
++ * \return frame length in bytes, or -1 on error
++ */
++LIB61850_API int
++GoosePublisher_encode(GoosePublisher self, LinkedList dataSet, uint8_t* frameBuf, int bufSize);
++
+ LIB61850_API void
+ GoosePublisher_setGoID(GoosePublisher self, char* goID);
+ 

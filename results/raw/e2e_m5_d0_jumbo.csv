@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|ML-DSA-65-per-frame|total,2000,3504,83.383,176.885,191.301,319.940,440.210,1961.697,3080.145,108.409
+e2e,trip (3 values)|ML-DSA-65-per-frame|publisher,2000,3504,36.829,80.405,99.339,215.833,316.402,595.437,3016.728,88.646
+e2e,trip (3 values)|ML-DSA-65-per-frame|network,2000,3504,18.934,45.194,51.712,88.861,114.003,1185.600,1840.880,54.520
+e2e,trip (3 values)|ML-DSA-65-per-frame|subscriber,2000,3504,24.695,37.999,40.249,69.146,74.500,263.709,300.680,17.265

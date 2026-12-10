@@ -1,0 +1,5 @@
+# liboqs 0.18.0-dev, OpenSSL 3.0.13 30 Jan 2024, N=5000
+# handshake Classical X25519 + Ed25519               m1=64 m2=128 m3=96 total=288 bytes
+# handshake Classical ECDH-P256 + ECDSA-P256         m1=97 m2=167 m3=104 total=368 bytes
+# handshake PQC ML-KEM-768 + ML-DSA-65               m1=1216 m2=4429 m3=3341 total=8986 bytes
+# handshake Hybrid X25519+ML-KEM-768 + Ed25519+ML-DSA-65 m1=1248 m2=4525 m3=3405 total=9178 bytes

@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|none|total,5000,183,7.269,31.022,48.252,97.795,151.653,2165.732,4194.459,117.630
+e2e,trip (3 values)|none|publisher,5000,183,0.489,0.639,1.327,3.660,5.711,26.974,33.837,2.292
+e2e,trip (3 values)|none|network,5000,183,6.460,29.500,45.497,93.228,135.870,2158.600,4192.085,116.206
+e2e,trip (3 values)|none|subscriber,5000,183,0.163,0.620,1.429,3.292,13.831,26.852,905.223,16.181

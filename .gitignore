@@ -1,0 +1,6 @@
+third_party/
+deps/
+bin/
+frontend/node_modules/
+frontend/dist/
+frontend/public/results.json

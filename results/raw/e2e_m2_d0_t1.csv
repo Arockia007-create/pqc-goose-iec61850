@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|AES-128-GMAC|total,5000,211,7.407,35.901,45.596,81.382,154.542,1276.840,3008.238,70.739
+e2e,trip (3 values)|AES-128-GMAC|publisher,5000,211,1.060,1.588,3.099,8.004,8.732,14.581,1320.020,19.076
+e2e,trip (3 values)|AES-128-GMAC|network,5000,211,5.681,31.300,39.798,69.765,138.915,777.010,2997.375,66.734
+e2e,trip (3 values)|AES-128-GMAC|subscriber,5000,211,0.404,1.659,2.698,6.155,7.946,29.713,173.467,3.329

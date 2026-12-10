@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|Ed25519-per-frame|total,5000,259,145.233,199.363,268.042,319.620,526.135,17538.528,21132.845,857.353
+e2e,trip (3 values)|Ed25519-per-frame|publisher,5000,259,35.351,39.940,51.207,85.473,142.638,164.054,1031.651,24.950
+e2e,trip (3 values)|Ed25519-per-frame|network,5000,259,16.562,31.002,86.340,75.582,126.881,16463.803,20056.747,801.714
+e2e,trip (3 values)|Ed25519-per-frame|subscriber,5000,259,88.220,108.474,130.495,201.070,241.077,774.005,15811.399,242.543

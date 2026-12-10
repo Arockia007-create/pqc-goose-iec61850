@@ -1,0 +1,19 @@
+dataset,protection,frame_B,overhead_B,fits_1500B_MTU,tag_median_us,verify_median_us,publisher_median_us,subscriber_median_us,tag_p99_us,verify_p99_us
+trip (3 values),none,183,0,True,0.027,0.027,0.154,0.195,0.029,0.028
+trip (3 values),HMAC-SHA256-128,211,28,True,0.332,0.334,0.472,0.516,0.48,0.481
+trip (3 values),AES-128-GMAC,211,28,True,0.182,0.185,0.322,0.365,0.312,0.31
+trip (3 values),Ed25519-per-frame,259,76,True,34.093,90.358,34.292,90.608,58.42,141.98
+trip (3 values),ECDSA-P256-per-frame,267,84,True,21.556,61.819,21.741,62.059,40.398,85.818
+trip (3 values),ML-DSA-65-per-frame,3504,3321,False,65.929,23.681,66.121,23.926,260.85,41.978
+medium (24 values),none,311,0,True,0.027,0.027,0.317,0.318,0.029,0.029
+medium (24 values),HMAC-SHA256-128,339,28,True,0.399,0.401,0.714,0.71,0.485,0.489
+medium (24 values),AES-128-GMAC,339,28,True,0.188,0.193,0.489,0.502,0.291,0.285
+medium (24 values),Ed25519-per-frame,387,76,True,34.379,90.416,34.809,90.834,56.055,127.305
+medium (24 values),ECDSA-P256-per-frame,395,84,True,21.547,61.732,21.963,62.132,38.629,85.836
+medium (24 values),ML-DSA-65-per-frame,3632,3321,False,65.233,23.715,65.892,24.184,278.387,41.247
+large (120 values),none,1048,0,True,0.027,0.027,1.223,0.855,0.033,0.029
+large (120 values),HMAC-SHA256-128,1076,28,True,0.765,0.767,2.0,1.631,0.925,0.904
+large (120 values),AES-128-GMAC,1076,28,True,0.224,0.226,1.47,1.113,0.525,0.449
+large (120 values),Ed25519-per-frame,1124,76,True,36.27,91.527,37.994,92.531,81.045,165.42
+large (120 values),ECDSA-P256-per-frame,1132,84,True,21.986,62.177,23.659,63.163,42.042,96.824
+large (120 values),ML-DSA-65-per-frame,4369,3321,False,69.569,25.455,71.423,26.454,305.631,49.193

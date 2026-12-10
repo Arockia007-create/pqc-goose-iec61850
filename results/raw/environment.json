@@ -1,0 +1,25 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "cpu_features": [
+    "aes",
+    "avx2",
+    "avx512f",
+    "sha_ni",
+    "bmi2"
+  ],
+  "memory_gb": 15.7,
+  "kernel": "6.18.44-fc-v1478",
+  "os": "Ubuntu 24.04.5 LTS",
+  "virtualisation": "cloud VM (Firecracker-style microVM); links are Linux veth pairs, not physical NICs",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cflags": "-O2 -g -Wall -Wextra -Wno-unused-function",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "liboqs": "0.18.0-dev",
+  "liboqs_commit": "e4d6d6c",
+  "liboqs_build": "OQS_DIST_BUILD (runtime CPU dispatch: AVX2 code paths used when available)",
+  "libiec61850_commit": "6e265c5",
+  "libiec61850_version": "cmake_minimum_required(VERSION 3.5.1)",
+  "clock": "clock_gettime(CLOCK_MONOTONIC), ns resolution",
+  "date_utc": "2026-12-10T06:46:55Z"
+}

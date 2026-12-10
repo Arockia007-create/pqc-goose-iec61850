@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|HMAC-SHA256-128|total,5000,211,17.463,24.722,33.177,67.948,85.113,1316.528,3276.815,79.631
+e2e,trip (3 values)|HMAC-SHA256-128|publisher,5000,211,1.211,1.437,1.896,5.831,8.366,14.497,30.273,1.521
+e2e,trip (3 values)|HMAC-SHA256-128|network,5000,211,15.479,21.638,28.890,55.612,72.049,1313.735,3268.111,79.078
+e2e,trip (3 values)|HMAC-SHA256-128|subscriber,5000,211,0.605,1.493,2.390,9.553,11.605,16.191,46.356,2.494

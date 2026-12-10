@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+handshake-net,Classical ECDH-P256 + ECDSA-P256|TCP 10.61.0.2|until both sides hold the verified key,500,380,547.050,618.024,641.127,757.162,852.309,2393.782,2393.782,101.274
+handshake-net,Classical X25519 + Ed25519|TCP 10.61.0.2|until both sides hold the verified key,500,300,455.220,495.545,508.442,597.475,677.777,875.249,875.249,48.793
+handshake-net,PQC ML-KEM-768 + ML-DSA-65|TCP 10.61.0.2|until both sides hold the verified key,500,8998,217.264,379.861,405.258,634.765,857.293,1069.781,1069.781,121.473
+handshake-net,Hybrid X25519+ML-KEM-768 + Ed25519+ML-DSA-65|TCP 10.61.0.2|until both sides hold the verified key,500,9190,643.503,1005.315,1052.946,1526.343,1674.801,1806.749,1806.749,244.884

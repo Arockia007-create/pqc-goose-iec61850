@@ -1,0 +1,81 @@
+suite,test,expected,observed,pass
+handshake ML-KEM-768+ML-DSA-65,valid handshake,session established,session established,PASS
+handshake ML-KEM-768+ML-DSA-65,tampered responder signature,session rejected,session rejected,PASS
+handshake ML-KEM-768+ML-DSA-65,tampered KEM ciphertext / ECDH share,session rejected,session rejected,PASS
+handshake ML-KEM-768+ML-DSA-65,impostor responder (unprovisioned key),session rejected,session rejected,PASS
+handshake ML-KEM-768+ML-DSA-65,tampered initiator signature,session rejected,session rejected,PASS
+handshake ECDH-P256+ECDSA-P256,valid handshake,session established,session established,PASS
+handshake ECDH-P256+ECDSA-P256,tampered responder signature,session rejected,session rejected,PASS
+handshake ECDH-P256+ECDSA-P256,tampered KEM ciphertext / ECDH share,session rejected,session rejected,PASS
+handshake ECDH-P256+ECDSA-P256,impostor responder (unprovisioned key),session rejected,session rejected,PASS
+handshake ECDH-P256+ECDSA-P256,tampered initiator signature,session rejected,session rejected,PASS
+handshake X25519+Ed25519,valid handshake,session established,session established,PASS
+handshake X25519+Ed25519,tampered responder signature,session rejected,session rejected,PASS
+handshake X25519+Ed25519,tampered KEM ciphertext / ECDH share,session rejected,session rejected,PASS
+handshake X25519+Ed25519,impostor responder (unprovisioned key),session rejected,session rejected,PASS
+handshake X25519+Ed25519,tampered initiator signature,session rejected,session rejected,PASS
+handshake hybrid,valid handshake,session established,session established,PASS
+handshake hybrid,tampered responder signature,session rejected,session rejected,PASS
+handshake hybrid,tampered KEM ciphertext / ECDH share,session rejected,session rejected,PASS
+handshake hybrid,impostor responder (unprovisioned key),session rejected,session rejected,PASS
+handshake hybrid,tampered initiator signature,session rejected,session rejected,PASS
+HMAC-SHA256-128,valid frames,1000/1000 accepted; 1000 parsed,1000/1000 accepted; 1000 parsed,PASS
+HMAC-SHA256-128,modified payload (APDU bit flip),bad_tag,bad_tag,PASS
+HMAC-SHA256-128,modified GOOSE header (APPID),bad_tag,bad_tag,PASS
+HMAC-SHA256-128,invalid tag,bad_tag,bad_tag,PASS
+HMAC-SHA256-128,forged sequence number,bad_tag,bad_tag,PASS
+HMAC-SHA256-128,genuine frame after attacks,accepted,accepted,PASS
+HMAC-SHA256-128,replay of accepted frame,replay,replay,PASS
+HMAC-SHA256-128,replay of older frame,replay,replay,PASS
+HMAC-SHA256-128,frame from other session (same key id),bad_tag,bad_tag,PASS
+HMAC-SHA256-128,frame with stale key id,wrong_session,wrong_session,PASS
+HMAC-SHA256-128,unauthenticated frame (no trailer),malformed,malformed,PASS
+HMAC-SHA256-128,truncated frame,malformed,malformed,PASS
+AES-128-GMAC,valid frames,1000/1000 accepted; 1000 parsed,1000/1000 accepted; 1000 parsed,PASS
+AES-128-GMAC,modified payload (APDU bit flip),bad_tag,bad_tag,PASS
+AES-128-GMAC,modified GOOSE header (APPID),bad_tag,bad_tag,PASS
+AES-128-GMAC,invalid tag,bad_tag,bad_tag,PASS
+AES-128-GMAC,forged sequence number,bad_tag,bad_tag,PASS
+AES-128-GMAC,genuine frame after attacks,accepted,accepted,PASS
+AES-128-GMAC,replay of accepted frame,replay,replay,PASS
+AES-128-GMAC,replay of older frame,replay,replay,PASS
+AES-128-GMAC,frame from other session (same key id),bad_tag,bad_tag,PASS
+AES-128-GMAC,frame with stale key id,wrong_session,wrong_session,PASS
+AES-128-GMAC,unauthenticated frame (no trailer),malformed,malformed,PASS
+AES-128-GMAC,truncated frame,malformed,malformed,PASS
+Ed25519-per-frame,valid frames,1000/1000 accepted; 1000 parsed,1000/1000 accepted; 1000 parsed,PASS
+Ed25519-per-frame,modified payload (APDU bit flip),bad_tag,bad_tag,PASS
+Ed25519-per-frame,modified GOOSE header (APPID),bad_tag,bad_tag,PASS
+Ed25519-per-frame,invalid tag,bad_tag,bad_tag,PASS
+Ed25519-per-frame,forged sequence number,bad_tag,bad_tag,PASS
+Ed25519-per-frame,genuine frame after attacks,accepted,accepted,PASS
+Ed25519-per-frame,replay of accepted frame,replay,replay,PASS
+Ed25519-per-frame,replay of older frame,replay,replay,PASS
+Ed25519-per-frame,frame from other session (same key id),bad_tag,bad_tag,PASS
+Ed25519-per-frame,frame with stale key id,wrong_session,wrong_session,PASS
+Ed25519-per-frame,unauthenticated frame (no trailer),malformed,malformed,PASS
+Ed25519-per-frame,truncated frame,malformed,malformed,PASS
+ECDSA-P256-per-frame,valid frames,1000/1000 accepted; 1000 parsed,1000/1000 accepted; 1000 parsed,PASS
+ECDSA-P256-per-frame,modified payload (APDU bit flip),bad_tag,bad_tag,PASS
+ECDSA-P256-per-frame,modified GOOSE header (APPID),bad_tag,bad_tag,PASS
+ECDSA-P256-per-frame,invalid tag,bad_tag,bad_tag,PASS
+ECDSA-P256-per-frame,forged sequence number,bad_tag,bad_tag,PASS
+ECDSA-P256-per-frame,genuine frame after attacks,accepted,accepted,PASS
+ECDSA-P256-per-frame,replay of accepted frame,replay,replay,PASS
+ECDSA-P256-per-frame,replay of older frame,replay,replay,PASS
+ECDSA-P256-per-frame,frame from other session (same key id),bad_tag,bad_tag,PASS
+ECDSA-P256-per-frame,frame with stale key id,wrong_session,wrong_session,PASS
+ECDSA-P256-per-frame,unauthenticated frame (no trailer),malformed,malformed,PASS
+ECDSA-P256-per-frame,truncated frame,malformed,malformed,PASS
+ML-DSA-65-per-frame,valid frames,1000/1000 accepted; 1000 parsed,1000/1000 accepted; 1000 parsed,PASS
+ML-DSA-65-per-frame,modified payload (APDU bit flip),bad_tag,bad_tag,PASS
+ML-DSA-65-per-frame,modified GOOSE header (APPID),bad_tag,bad_tag,PASS
+ML-DSA-65-per-frame,invalid tag,bad_tag,bad_tag,PASS
+ML-DSA-65-per-frame,forged sequence number,bad_tag,bad_tag,PASS
+ML-DSA-65-per-frame,genuine frame after attacks,accepted,accepted,PASS
+ML-DSA-65-per-frame,replay of accepted frame,replay,replay,PASS
+ML-DSA-65-per-frame,replay of older frame,replay,replay,PASS
+ML-DSA-65-per-frame,frame from other session (same key id),bad_tag,bad_tag,PASS
+ML-DSA-65-per-frame,frame with stale key id,wrong_session,wrong_session,PASS
+ML-DSA-65-per-frame,unauthenticated frame (no trailer),malformed,malformed,PASS
+ML-DSA-65-per-frame,truncated frame,malformed,malformed,PASS

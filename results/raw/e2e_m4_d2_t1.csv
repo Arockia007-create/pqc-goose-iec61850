@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,large (120 values)|ECDSA-P256-per-frame|total,5000,1132,111.926,140.295,159.482,254.630,306.982,935.839,3020.893,74.470
+e2e,large (120 values)|ECDSA-P256-per-frame|publisher,5000,1132,26.739,32.675,41.920,67.195,92.455,237.594,493.403,18.755
+e2e,large (120 values)|ECDSA-P256-per-frame|network,5000,1132,14.436,30.252,38.046,70.461,100.229,729.816,2878.513,60.589
+e2e,large (120 values)|ECDSA-P256-per-frame|subscriber,5000,1132,63.110,67.943,79.516,135.821,147.962,337.505,527.867,25.289

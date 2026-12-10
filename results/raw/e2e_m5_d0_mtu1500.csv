@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,trip (3 values)|ML-DSA-65-per-frame|total,0,3504,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000
+e2e,trip (3 values)|ML-DSA-65-per-frame|publisher,0,3504,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000
+e2e,trip (3 values)|ML-DSA-65-per-frame|network,0,3504,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000
+e2e,trip (3 values)|ML-DSA-65-per-frame|subscriber,0,3504,0.000,0.000,0.000,0.000,0.000,0.000,0.000,0.000

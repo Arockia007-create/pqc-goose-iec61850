@@ -1,0 +1,5 @@
+group,name,n,bytes,min_us,median_us,mean_us,p95_us,p99_us,p999_us,max_us,stddev_us
+e2e,large (120 values)|none|total,5000,1048,9.650,40.710,48.210,85.912,129.645,918.637,2057.812,54.564
+e2e,large (120 values)|none|publisher,5000,1048,2.113,2.692,4.171,7.859,9.645,14.741,1969.947,27.878
+e2e,large (120 values)|none|network,5000,1048,6.697,35.204,41.843,75.384,117.871,575.789,1583.896,45.749
+e2e,large (120 values)|none|subscriber,5000,1048,0.821,1.553,2.195,4.982,5.727,9.890,44.508,1.463

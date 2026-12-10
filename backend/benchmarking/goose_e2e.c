@@ -23,6 +23,8 @@
 #include "secure_goose.h"
 
 #include <hal_ethernet.h>
+#include <openssl/crypto.h>
+#include <oqs/oqs.h>
 #include <math.h>
 #include <pthread.h>
 #include <sched.h>
@@ -183,6 +185,11 @@ static double cpu_us(struct rusage* r)
 
 int main(int argc, char** argv)
 {
+    if (argc > 1 && !strcmp(argv[1], "--version")) {
+        printf("goose_e2e built %s %s, hkdf=rfc5869-hmac, OpenSSL runtime: %s, liboqs %s\n", __DATE__, __TIME__,
+               OpenSSL_version(OPENSSL_VERSION), OQS_version());
+        return 0;
+    }
     if (argc < 7) DIE("usage: %s IF_PUB IF_SUB MODE DATASET N PERIOD_US", argv[0]);
     if_pub = argv[1]; if_sub = argv[2];
     mode = atoi(argv[3]); ds = atoi(argv[4]); N = atoi(argv[5]); period_us = atoi(argv[6]);

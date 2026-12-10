@@ -26,7 +26,7 @@ goose_sec_t* sec_new(int mode, const uint8_t key[32])
     if (mode == SEC_HMAC_SHA256 || mode == SEC_AES_GMAC) {
         /* separate keys for the MAC and the GMAC IV salt, both derived from the session key */
         uint8_t k[36];
-        if (!hkdf_sha256(key, 32, NULL, 0, "GOOSE frame MAC", k, sizeof k)) DIE("hkdf");
+        if (!hkdf_sha256(key, 32, NULL, 0, "GOOSE frame MAC", k, sizeof k)) DIE("frame-key derivation (HKDF-SHA256) failed");
         s->mac = mode == SEC_HMAC_SHA256 ? mac_new(MAC_HMAC_SHA256_128, k, 32) : mac_new(MAC_AES128_GMAC, k, 16);
         memcpy(s->gmac_salt, k + 32, 4);
     }

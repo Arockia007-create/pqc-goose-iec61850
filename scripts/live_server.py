@@ -13,6 +13,16 @@ RESULTS = os.path.join(ROOT, "results", "results.json")  # always served from he
 LOCK = threading.Lock()
 
 
+def binary_version():
+    exe = os.path.join(ROOT, "bin", "goose_e2e")
+    try:
+        out = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=10).stdout.strip()
+    except OSError as e:
+        return f"{exe}: {e}"
+    # binaries built before the OpenSSL 3.5 fix don't know --version and print a usage error instead
+    return out if out.startswith("goose_e2e built") else f"{exe} is an old build (no --version): run 'make clean && make' in {ROOT}"
+
+
 def run_e2e(p):
     mode = int(p.get("mode", 1)); ds = int(p.get("dataset", 0))
     n = int(p.get("frames", 3000)); period = int(p.get("period_us", 1000)); attack = int(p.get("attack_every", 100))
@@ -26,7 +36,7 @@ def run_e2e(p):
                            env=env, capture_output=True, text=True, timeout=120)
     summ = next((l[8:] for l in r.stderr.splitlines() if l.startswith("SUMMARY ")), None)
     if not summ:
-        raise RuntimeError(r.stderr[-500:] or "goose_e2e produced no summary")
+        raise RuntimeError((r.stderr[-500:] or "goose_e2e produced no summary") + " | " + binary_version())
     frames = []
     with open(env["FRAME_LOG"]) as fh:
         for row in csv.DictReader(fh):
@@ -60,7 +70,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self.wfile.write(b)
         if self.path.startswith("/api/status"):
             ifs = sorted(os.listdir("/sys/class/net"))
-            return self._json(200, {"ok": "veth0" in ifs and "veth1" in ifs, "interfaces": ifs})
+            return self._json(200, {"ok": "veth0" in ifs and "veth1" in ifs, "interfaces": ifs, "binary": binary_version(), "root": ROOT})
         return super().do_GET()
 
     def do_POST(self):
@@ -80,5 +90,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if not os.path.isdir(DIST):
         raise SystemExit("frontend/dist not found: run 'npm install && npm run build' in frontend/ first")
+    print(f"project folder: {ROOT}")
+    print(f"backend binary: {binary_version()}")
     print(f"dashboard + live backend on http://localhost:{a.port}/  (Ctrl+C to stop)")
     http.server.ThreadingHTTPServer((a.host, a.port), H).serve_forever()

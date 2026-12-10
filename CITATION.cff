@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: "Arockia Joshwa"
     family-names: "V"
+license: GPL-3.0-only
 repository-code: "https://github.com/Arockia007-create/pqc-goose-iec61850"
 version: "1.1.0"
 date-released: "2026-12-10"

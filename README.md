@@ -11,6 +11,7 @@
   <img alt="OpenSSL" src="https://img.shields.io/badge/OpenSSL-3.0%20%7C%203.5-721412">
   <img alt="Dashboard" src="https://img.shields.io/badge/dashboard-React%2019%20%2B%20Recharts-61dafb">
   <img alt="Tests" src="https://img.shields.io/badge/tests-19%20unit%20%2B%2080%20security-success">
+  <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue">
   <img alt="Status" src="https://img.shields.io/badge/status-research%20prototype-orange">
 </p>
 
@@ -449,7 +450,8 @@ If you use this work, please cite it using [CITATION.cff](CITATION.cff) (GitHub 
 
 ## 25. License
 
-No `LICENSE` file has been added yet; the author is choosing one. Until a license is added, the default is *all rights reserved*: you may read the code, but reuse needs the author's permission.
+This project is licensed under the **GNU General Public License v3.0** ([LICENSE](LICENSE)). GPL-3.0 was chosen because the
+prototype statically links and patches libiec61850, which is GPLv3.
 
 Third-party components keep their own licenses: libiec61850 (GPLv3, statically linked and patched by this project),
 liboqs (MIT), OpenSSL 3 (Apache-2.0).

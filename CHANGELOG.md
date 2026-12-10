@@ -12,6 +12,7 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 - Documentation split under `docs/` (overview, architecture, methodology, implementation, setup, results, limitations,
   future work), Mermaid diagrams in `diagrams/`, real dashboard screenshots in `screenshots/`.
 - `CITATION.cff`, `CONTRIBUTING.md`, `SECURITY.md`, this changelog, README banner.
+- `LICENSE`: GNU GPL v3.0.
 
 ### Changed
 - README rewritten as a full project description; WSL2 quick start kept.

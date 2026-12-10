@@ -35,6 +35,10 @@ cd frontend && npm install && npm run dev
 See [docs/implementation.md](docs/implementation.md). The C source tree is `backend/`; please do not rename it, as scripts,
 CI and documentation refer to it.
 
+## License
+
+By contributing you agree that your contributions are licensed under GPL-3.0, the license of this repository.
+
 ## Reporting bugs
 
 Open an issue with: OS and kernel (`uname -a`), `./bin/goose_e2e --version`, the exact command, and the full output.

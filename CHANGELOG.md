@@ -9,20 +9,27 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
   KEM/signature round trips, frame round trip and replay rejection per protection mode).
 - `make test` target; GitHub Actions workflow (`.github/workflows/ci.yml`) that builds pinned dependencies, runs both test
   suites and a 500-frame veth smoke test.
-- Documentation split under `docs/` (overview, architecture, methodology, implementation, setup, results, limitations,
-  future work), Mermaid diagrams in `diagrams/`, real dashboard screenshots in `screenshots/`.
+- Documentation under `docs/`: `research/` (report, overview, results analysis with figures, limitations, future work),
+  `methodology/`, `architecture/` (6 pages, 7 Mermaid diagrams with rendered PNGs), `technical-documentation/`
+  (implementation, algorithms, API, configuration and deployment, testing, security/threat model), and real dashboard
+  screenshots in `docs/screenshots/`.
+- `scripts/make_figures.py`: result figures drawn only from `results/csv` and `results/raw/frames`.
 - `CITATION.cff`, `CONTRIBUTING.md`, `SECURITY.md`, this changelog, README banner.
 - `LICENSE`: GNU GPL v3.0.
 
 ### Changed
-- README rewritten as a full project description; WSL2 quick start kept.
+- README rewritten as a full project description (overview, proposed solution, feature status, technology stack,
+  algorithms, workflow, screenshots, results, baseline comparison); WSL2 quick start kept.
 - Dashboard: log-scale bar charts start at a data-derived minimum; tail-latency chart labels shortened and explained.
 
 ### Fixed
 - Unused-variable warning for `ds_names` in `goose_util.h`.
 
 ### Removed
-- `docs/img/` (older screenshots, replaced by `screenshots/`).
+- `docs/img/` (older screenshots, replaced by `docs/screenshots/`).
+
+### Moved
+- `docs/REPORT.md` → `docs/research/REPORT.md`.
 
 ## [1.0.3] - 2026-12-10
 ### Added

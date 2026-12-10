@@ -32,7 +32,7 @@ cd frontend && npm install && npm run dev
 
 ## Code layout
 
-See [docs/implementation.md](docs/implementation.md). The C source tree is `backend/`; please do not rename it, as scripts,
+See [docs/implementation.md](docs/technical-documentation/implementation.md). The C source tree is `backend/`; please do not rename it, as scripts,
 CI and documentation refer to it.
 
 ## License

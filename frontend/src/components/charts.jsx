@@ -20,12 +20,15 @@ export function colorFor(name) {
 
 /* Grouped bars: data = [{group, a, b, ...}], series = [{key, name, color}] */
 export function GroupedBars({ data, series, unit = "µs", log = false, height = 240, refY, refLabel, xKey = "group" }) {
+  // log axis: start a factor 2 below the smallest positive value so every bar stays visible
+  const positives = data.flatMap((d) => series.map((s) => d[s.key])).filter((v) => v > 0);
+  const logMin = positives.length ? Math.pow(10, Math.floor(Math.log10(Math.min(...positives) / 2))) : 1;
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
         <CartesianGrid stroke={C.grid} vertical={false} />
         <XAxis dataKey={xKey} {...axis} interval={0} />
-        <YAxis {...axis} scale={log ? "log" : "auto"} domain={log ? ["auto", "auto"] : [0, "auto"]} allowDataOverflow
+        <YAxis {...axis} scale={log ? "log" : "auto"} domain={log ? [logMin, "auto"] : [0, "auto"]} allowDataOverflow
           tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}k` : v < 1 ? v.toFixed(2) : `${+v.toFixed(1)}`)}
           label={{ value: unit, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 11 }} />
         <Tooltip {...tip} formatter={(v, n) => [`${Number(v).toLocaleString("en-US", { maximumFractionDigits: 3 })} ${unit}`, n]} />

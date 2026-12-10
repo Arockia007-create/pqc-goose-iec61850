@@ -1,0 +1,19 @@
+flowchart TD
+  A["Application value change<br/>(trip = TRUE)"] --> B["t0 = now_ns()"]
+  B --> C["GoosePublisher_encode<br/>ASN.1 BER PDU, sqNum, stNum"]
+  C --> D["Build trailer<br/>[alg][keyId][tagLen][secSeq 64-bit]"]
+  D --> E["MAC over frame without 802.1Q tag<br/>+ trailer header"]
+  E --> F["Reserved1 = trailer length<br/>send on AF_PACKET (veth0)"]
+  F --> G["Kernel / veth delivery"]
+  G --> H["AF_PACKET receive (veth1)"]
+  H --> I{"Trailer present<br/>and well formed?"}
+  I -- no --> R1["reject MALFORMED (-1)"]
+  I -- yes --> J{"keyId matches<br/>session?"}
+  J -- no --> R2["reject WRONG_KEY (-4)"]
+  J -- yes --> K{"Tag verifies<br/>(constant time)?"}
+  K -- no --> R3["reject BAD_TAG (-2)"]
+  K -- yes --> L{"secSeq > last<br/>accepted?"}
+  L -- no --> R4["reject REPLAY (-3)"]
+  L -- yes --> M["libiec61850 GooseReceiver parse"]
+  M --> N["listener callback: t1 = now_ns()<br/>transfer = t1 - t0"]
+  N --> O["per-frame CSV + SUMMARY JSON"]

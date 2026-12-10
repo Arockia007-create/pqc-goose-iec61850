@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  participant SH as scripts/run_all.sh
+  participant E2E as bin/goose_e2e
+  participant HS as handshake.c
+  participant SG as secure_goose.c
+  participant LIB as libiec61850
+  participant NET as veth0/veth1
+  participant AGG as scripts/aggregate.py
+  participant UI as dashboard (live_server.py)
+  SH->>E2E: run(iface, mode, dataset, period, frames)
+  E2E->>HS: handshake_run(kex, sig)
+  HS-->>E2E: session secret, timings, bytes
+  E2E->>SG: sec_new(secret) -> HKDF frame key
+  loop every period (1 ms)
+    E2E->>LIB: GoosePublisher_encode
+    E2E->>SG: protect(frame)
+    E2E->>NET: send raw frame
+    NET-->>E2E: subscriber thread receives
+    E2E->>SG: verify(frame)
+    SG-->>E2E: OK or SECERR_*
+    E2E->>LIB: GooseReceiver parse + callback
+  end
+  E2E-->>SH: per-frame CSV + SUMMARY JSON
+  SH->>AGG: aggregate trials
+  AGG-->>UI: results/results.json
+  UI->>E2E: POST /api/run (live mode, root only)

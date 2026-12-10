@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="PQC for Secure IEC 61850 GOOSE">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#16202c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <g stroke="#2b3a4a" stroke-width="1">
+    <path d="M0 80H1280M0 160H1280M0 240H1280"/>
+    <path d="M160 0V320M320 0V320M480 0V320M640 0V320M800 0V320M960 0V320M1120 0V320"/>
+  </g>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="96" fill="#58a6ff" font-size="22" letter-spacing="4">RESEARCH PROTOTYPE</text>
+    <text x="64" y="160" fill="#e6edf3" font-size="52" font-weight="700">Post-Quantum Cryptography for</text>
+    <text x="64" y="218" fill="#e6edf3" font-size="52" font-weight="700">Secure IEC 61850 GOOSE</text>
+    <text x="64" y="272" fill="#8b949e" font-size="22">ML-KEM-768 · ML-DSA-65 · HMAC-SHA256 · AES-GMAC · 3 ms deadline analysis</text>
+  </g>
+  <g transform="translate(1010 70)" fill="none" stroke-width="4" stroke-linecap="round">
+    <rect x="20" y="70" width="160" height="110" rx="14" stroke="#3fb950"/>
+    <path d="M50 70V40a50 50 0 0 1 100 0V70" stroke="#3fb950"/>
+    <path d="M60 125h20l12-25 16 50 12-25h20" stroke="#58a6ff"/>
+  </g>
+</svg>
